@@ -1,0 +1,78 @@
+menu "Lock001 bridge"
+
+    config BRIDGE_WEBSITE_PORT
+        int "Server website port (for startup diagnostics)"
+        range 1 65535
+        default 8021
+        help
+            Used in printed URLs. Routing supports all ports regardless of this value.
+
+    config BRIDGE_WEBSOCKET_PORT
+        int "Server WebSocket port (for startup diagnostics)"
+        range 1 65535
+        default 9001
+        help
+            Used in printed URLs. Routing supports all ports regardless of this value.
+
+    config BRIDGE_ETH_WIRING_CONFIRMED
+        bool "Enable Ethernet with the configured board wiring"
+        default n
+        help
+            Leave disabled until the actual board schematic or supplier pinout
+            confirms an RMII PHY and the settings below. Firmware will log an
+            explanation and run the Wi-Fi AP only when this option is disabled.
+            This project currently uses the ESP32 internal EMAC and a generic
+            IEEE 802.3 RMII PHY, for example LAN8720. SPI Ethernet chips such
+            as W5500 require a different Ethernet driver implementation.
+
+    config BRIDGE_ETH_PHY_ADDR
+        int "PHY address (-1 = auto-detect)"
+        range -1 31
+        default -1
+
+    config BRIDGE_ETH_MDC_GPIO
+        int "Ethernet MDC GPIO"
+        range 0 33
+        default 23
+
+    config BRIDGE_ETH_MDIO_GPIO
+        int "Ethernet MDIO GPIO"
+        range 0 33
+        default 18
+
+    config BRIDGE_ETH_RESET_GPIO
+        int "PHY reset GPIO (-1 = no GPIO reset)"
+        range -1 33
+        default -1
+
+    config BRIDGE_ETH_POWER_GPIO
+        int "PHY power/oscillator enable GPIO (-1 = none)"
+        range -1 33
+        default -1
+        help
+            Optional board-specific power or clock enable. This is separate
+            from the PHY reset signal. Never guess a pin number here.
+
+    config BRIDGE_ETH_POWER_ACTIVE_LOW
+        bool "Power/oscillator enable is active low"
+        default n
+
+    choice BRIDGE_ETH_CLOCK
+        prompt "RMII 50 MHz clock wiring"
+        default BRIDGE_ETH_CLOCK_INPUT_GPIO0
+
+        config BRIDGE_ETH_CLOCK_INPUT_GPIO0
+            bool "External clock input on GPIO0"
+        config BRIDGE_ETH_CLOCK_OUTPUT_GPIO0
+            bool "ESP32 clock output on GPIO0"
+        config BRIDGE_ETH_CLOCK_OUTPUT_GPIO16
+            bool "ESP32 clock output on GPIO16"
+        config BRIDGE_ETH_CLOCK_OUTPUT_GPIO17
+            bool "ESP32 clock output on GPIO17 (inverted)"
+    endchoice
+
+    config BRIDGE_ETH_NETMASK
+        string "Wired server subnet mask"
+        default "255.255.255.0"
+
+endmenu

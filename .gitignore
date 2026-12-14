@@ -1,0 +1,29 @@
+# ESP-IDF generated output and per-machine configuration
+/build/
+/build-*/
+/sdkconfig
+/sdkconfig.old
+/managed_components/
+/compile_commands.json
+
+# Local editor settings contain SDK paths and serial-port selections.
+# Keep the portable extension recommendation.
+/.vscode/*
+!/.vscode/extensions.json
+/.idea/
+/.cache/
+*.swp
+*.swo
+*~
+
+# Local environment, credentials, and agent state
+/.env
+/.env.*
+!/.env.example
+/.aws/
+/.agents/
+/.codex/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
