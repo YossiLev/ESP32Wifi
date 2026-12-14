@@ -3,7 +3,7 @@ menu "Lock001 bridge"
     config BRIDGE_WEBSITE_PORT
         int "Server website port (for startup diagnostics)"
         range 1 65535
-        default 8021
+        default 80
         help
             Used in printed URLs. Routing supports all ports regardless of this value.
 

@@ -13,7 +13,7 @@ ESP32-ETH01 V1.4 / WT32-ETH01-compatible Ethernet board.
 Wi-Fi clients                  ESP32                         Private server
 192.168.4.x  <-- lock001 -->  Wi-Fi: 192.168.4.1
                              Ethernet: 10.0.0.1  <-- RJ45 -->  10.0.0.2
-                                                             HTTP: 8021
+                                                             HTTP: 80
                                                              WebSocket: 9001
 ```
 
@@ -31,7 +31,7 @@ Wi-Fi clients                  ESP32                         Private server
 
 After connecting to Wi-Fi, open:
 
-- Website: **http://10.0.0.2:8021/index.html**
+- Website: **http://10.0.0.2:80/index.html**
 - WebSocket: **ws://10.0.0.2:9001/**, with the application's actual path if needed.
 
 Traffic is forwarded at the IP layer. HTTP paths, queries, and WebSocket data
@@ -149,7 +149,7 @@ their TCP/WebSocket sessions when the link returns.
    the private server. Choose to stay connected.
 3. Confirm the client received a `192.168.4.x` address and gateway
    `192.168.4.1`.
-4. Open **http://10.0.0.2:8021/index.html**. Include `http://` and port `8021`.
+4. Open **http://10.0.0.2/index.html**. Include `http://` and port `80`.
 5. Verify the application's WebSocket connection to port `9001` and messages
    in both directions. Check server logs to confirm source IP `10.0.0.1`.
 
